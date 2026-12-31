@@ -197,3 +197,38 @@ const oN2=next;next=()=>{if(!G.last)return oN2();G.end=0;app.querySelectorAll('b
  const d=ov();d.animate([{opacity:0},{opacity:1}],{duration:2200,fill:'forwards'});setTimeout(()=>{d.remove();over()},2200)};
 home();
 </script>
+<style>
+.big{font:400 72px Rye,serif;color:#ffe9a8;text-shadow:0 5px #6e1f12}
+.scroll{background:#f3e3c0;color:#3a2010;border-block:18px solid #8a5a30;border-radius:14px;padding:18px;width:min(86vw,340px);box-sizing:border-box;font-size:18px;animation:r .7s}
+@keyframes r{from{transform:scaleY(.05)}}.scroll p{min-height:1.2em;margin:12px 0}.scroll button{margin:8px 0 0;width:100%;font-size:16px}
+</style>
+<script>
+const shout=t=>{const d=ov();d.style.background='#120a05';d.innerHTML=`<div class="big">${t}</div>`;return d};
+/* 32: countdown */
+const oP3=play;play=async i=>{oP3(i);const g=G,T=g.T;clearInterval(g.id);g.end=Infinity;const d=shout('3');
+ for(const t of ['3','2','1','Go!']){d.firstChild.textContent=t;d.firstChild.animate([{transform:'scale(1.6)',opacity:0},{transform:'scale(1)',opacity:1}],250);await wait(t=='Go!'?500:800)}
+ d.remove();if(G!==g)return;g.end=Date.now()+T*1000;g.id=setInterval(tick,100)};
+/* 33, 34 */
+const timesUp=async()=>{const d=shout("Time’s up!");await wait(1500);d.remove()};
+summary=(score,n)=>screen(`<div class="card" style="margin-top:40px">Your score<h2 style="font-size:52px">${score}</h2>Correct serves: ${n.ok}<br>Wrong orders: ${n.bad}<br>Skipped orders: ${n.skip}${save.beaten?'<p>Free play</p>':''}</div>`);
+const toStall=()=>btn('Back to the stall',home);
+const oS2=summary;summary=(s,n)=>{oS2(s,n);toStall()};
+over=async()=>{const g=G,{i,score,n,m}=g;clearInterval(g.id);
+ if(i==3&&!g.last){g.last=1;g.end=Infinity;$('h2').textContent='Last order!';return}
+ g.end=0;
+ if(i<3){if(i==2)save.meter+=m;record(i,score);save.open=Math.max(save.open,Math.min(i+2,3));keep();await timesUp();oS2(score,n);btn('Play again',()=>play(i));toStall();return}
+ record(3,score);save.beaten=true;keep();screen('');const d=await ending();summary(score,n);d.remove()};
+next=()=>{if(!G.last)return oN2();G.end=0;app.querySelectorAll('button').forEach(b=>b.disabled=true);$('#order').textContent='';
+ (async()=>{await timesUp();const d=ov();d.animate([{opacity:0},{opacity:1}],{duration:2000,fill:'forwards'});await wait(2000);d.remove();over()})()};
+/* 31: story scroll */
+async function story(){const d=ov();d.innerHTML='<svg viewBox="0 100 240 180"><rect x="40" y="195" width="160" height="75" rx="6" fill="#8a5a30" stroke="#e8c27a" stroke-width="3"/><path d="M126 212a22 22 0 1 0 14 38a18 18 0 1 1-14-38Z" fill="#ffe9a8"/><g class="lid2"><path d="M36 195V175Q120 140 204 175V195Z" fill="#a8713f" stroke="#2a180e" stroke-width="4"/></g></svg>';
+ await wait(300);d.firstChild.classList.add('open');await wait(900);d.innerHTML='<div class="scroll"></div>';const c=d.firstChild;let skip=false;d.onclick=()=>skip=true;
+ for(const s of ['Long ago, a wandering immortal blessed an old coffeeshop’s kettle.','Now its keeper seeks an apprentice.','Make each order correctly, master the recipes and set your Highscore.','But even magic cannot fill every order.']){
+  const p=document.createElement('p');c.append(p);for(let k=1;k<=s.length;k++){p.textContent=s.slice(0,k);if(!skip)await wait(35)}if(!skip)await wait(600)}
+ const b=document.createElement('button');b.textContent='Roll up';b.onclick=()=>d.remove();c.append(b)}
+/* 30: speech bubble */
+const oH4=home;home=()=>{oH4();btn('📜 Story',story).style.cssText='width:auto;min-height:36px;margin:6px auto 6px 16px;font-size:13px';
+ if(save.dragon)return;app.querySelector('svg').insertAdjacentHTML('beforeend','<g pointer-events="none"><path d="M248 214L240 234L268 214" fill="#fff"/><rect x="220" y="180" width="166" height="36" rx="18" fill="#fff" stroke="#2a180e" stroke-width="2"/><text id="say" x="303" y="203" font-size="13" fill="#2a180e" text-anchor="middle"></text></g>');
+ const t=$('#say');t.textContent=save.moons?'你又来了...':'你来了...';if(save.moons)setTimeout(()=>t.textContent='咦？我为什么说“又”呢?',1000)};
+home();
+</script>
