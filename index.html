@@ -1,0 +1,199 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Legend of the Dragon Coffeeshop</title>
+<meta name="claude:search" content="A cartoon kopitiam drink-making game. Tap ingredients to make kopi and teh orders against the clock in a wooden coffee stall.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Nunito:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:#2a180e;color:#fff0c8;font:700 16px Nunito,sans-serif;text-align:center}
+#app{max-width:390px;margin:auto;padding-bottom:16px}h2{font:400 26px Rye,serif;margin:14px}
+button{display:block;width:calc(100% - 32px);margin:10px 16px;min-height:52px;border:3px solid #e8c27a;border-radius:12px;background:#8a3224;color:#fff6e0;font:inherit;touch-action:manipulation}
+button:disabled{opacity:.45}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 16px}.g button{width:100%;margin:0}
+button[aria-pressed=true]{background:#2f5d4a}
+.card{margin:10px 16px;padding:12px;border-radius:10px;background:#f3e3c0;color:#3a2010}
+#A,#B{cursor:pointer;transform-box:fill-box;transform-origin:center}.pop{animation:p .25s}@keyframes p{50%{transform:scale(.8)}}
+</style><div id="app"></div>
+<script>
+const STALL="<svg width=\"100%\" viewBox=\"0 0 390 530\" aria-label=\"Wooden coffee stall with an old stall owner pouring kopi\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"390\" height=\"600\" rx=\"0\" fill=\"#3b2416\" /><path d=\"M0 0V600\" fill=\"none\" stroke=\"#2a180e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M18 40q8 90 0 180t0 200\" fill=\"none\" stroke=\"#4a2e1c\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M39 0V600\" fill=\"none\" stroke=\"#2a180e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M57 40q8 90 0 180t0 200\" fill=\"none\" stroke=\"#4a2e1c\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M78 0V600\" fill=\"none\" stroke=\"#2a180e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M96 40q8 90 0 180t0 200\" fill=\"none\" stroke=\"#4a2e1c\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M117 0V600\" fill=\"none\" stroke=\"#2a180e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M135 40q8 90 0 180t0 200\" fill=\"none\" stroke=\"#4a2e1c\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M156 0V600\" fill=\"none\" stroke=\"#2a180e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M174 40q8 90 0 180t0 200\" fill=\"none\" stroke=\"#4a2e1c\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M195 0V600\" fill=\"none\" stroke=\"#2a180e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M213 40q8 90 0 180t0 200\" fill=\"none\" stroke=\"#4a2e1c\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M234 0V600\" fill=\"none\" stroke=\"#2a180e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M252 40q8 90 0 180t0 200\" fill=\"none\" stroke=\"#4a2e1c\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M273 0V600\" fill=\"none\" stroke=\"#2a180e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M291 40q8 90 0 180t0 200\" fill=\"none\" stroke=\"#4a2e1c\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M312 0V600\" fill=\"none\" stroke=\"#2a180e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M330 40q8 90 0 180t0 200\" fill=\"none\" stroke=\"#4a2e1c\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M351 0V600\" fill=\"none\" stroke=\"#2a180e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M369 40q8 90 0 180t0 200\" fill=\"none\" stroke=\"#4a2e1c\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0 0H390V34q-19.5 24 -39 0q-19.5 24 -39 0q-19.5 24 -39 0q-19.5 24 -39 0q-19.5 24 -39 0q-19.5 24 -39 0q-19.5 24 -39 0q-19.5 24 -39 0q-19.5 24 -39 0q-19.5 24 -39 0Z\" fill=\"#7a2e22\"/><rect x=\"24\" y=\"62\" width=\"342\" height=\"116\" rx=\"10\" fill=\"#c08a4e\" /><rect x=\"32\" y=\"70\" width=\"326\" height=\"100\" rx=\"6\" fill=\"#8a5a30\" /><circle cx=\"42\" cy=\"80\" r=\"4\" fill=\"#e8c27a\" /><circle cx=\"348\" cy=\"80\" r=\"4\" fill=\"#e8c27a\" /><circle cx=\"42\" cy=\"160\" r=\"4\" fill=\"#e8c27a\" /><circle cx=\"348\" cy=\"160\" r=\"4\" fill=\"#e8c27a\" /><rect x=\"14\" y=\"240\" width=\"362\" height=\"10\" rx=\"2\" fill=\"#a8713f\" /><rect x=\"14\" y=\"250\" width=\"362\" height=\"4\" rx=\"0\" fill=\"#22130a\" /><rect x=\"14\" y=\"312\" width=\"362\" height=\"10\" rx=\"2\" fill=\"#a8713f\" /><rect x=\"14\" y=\"322\" width=\"362\" height=\"4\" rx=\"0\" fill=\"#22130a\" /><rect x=\"28\" y=\"204\" width=\"30\" height=\"36\" rx=\"6\" fill=\"#b9c4b0\" /><rect x=\"31\" y=\"196\" width=\"24\" height=\"9\" rx=\"2\" fill=\"#7a2e22\" /><rect x=\"34\" y=\"216\" width=\"18\" height=\"12\" rx=\"2\" fill=\"#f3e3c0\" /><rect x=\"66\" y=\"204\" width=\"30\" height=\"36\" rx=\"6\" fill=\"#b9c4b0\" /><rect x=\"69\" y=\"196\" width=\"24\" height=\"9\" rx=\"2\" fill=\"#7a2e22\" /><rect x=\"72\" y=\"216\" width=\"18\" height=\"12\" rx=\"2\" fill=\"#f3e3c0\" /><rect x=\"300\" y=\"204\" width=\"30\" height=\"36\" rx=\"6\" fill=\"#b9c4b0\" /><rect x=\"303\" y=\"196\" width=\"24\" height=\"9\" rx=\"2\" fill=\"#7a2e22\" /><rect x=\"306\" y=\"216\" width=\"18\" height=\"12\" rx=\"2\" fill=\"#f3e3c0\" /><rect x=\"340\" y=\"224\" width=\"22\" height=\"16\" rx=\"3\" fill=\"#f7efe0\" /><path d=\"M362 228q10 4 0 9\" fill=\"none\" stroke=\"#f7efe0\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M346 232q5 -5 10 0\" fill=\"none\" stroke=\"#2f6b4f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"28\" y=\"288\" width=\"22\" height=\"24\" rx=\"4\" fill=\"#f7efe0\" /><rect x=\"28\" y=\"295\" width=\"22\" height=\"4\" rx=\"0\" fill=\"#2f6b4f\" /><rect x=\"58\" y=\"288\" width=\"22\" height=\"24\" rx=\"4\" fill=\"#f7efe0\" /><rect x=\"58\" y=\"295\" width=\"22\" height=\"4\" rx=\"0\" fill=\"#2f6b4f\" /><rect x=\"310\" y=\"288\" width=\"22\" height=\"24\" rx=\"4\" fill=\"#f7efe0\" /><rect x=\"310\" y=\"295\" width=\"22\" height=\"4\" rx=\"0\" fill=\"#2f6b4f\" /><rect x=\"342\" y=\"288\" width=\"22\" height=\"24\" rx=\"4\" fill=\"#f7efe0\" /><rect x=\"342\" y=\"295\" width=\"22\" height=\"4\" rx=\"0\" fill=\"#2f6b4f\" /><path d=\"M108 470Q112 372 168 358H222Q278 372 282 470Z\" fill=\"#e0a878\"/><path d=\"M145 366Q158 362 168 360Q172 396 195 398Q218 396 222 360L245 366Q240 410 258 470H132Q150 410 145 366Z\" fill=\"#fbfaf5\"/><path d=\"M171 328V366Q195 388 219 366V328Z\" fill=\"#e0a878\"/><path d=\"M180 372q15 8 30 0\" fill=\"none\" stroke=\"#7c4a2c\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"137\" cy=\"293\" r=\"13\" fill=\"#e0a878\" /><circle cx=\"253\" cy=\"293\" r=\"13\" fill=\"#e0a878\" /><path d=\"M137 288q-7 5 2 13M253 288q7 5 -2 13\" fill=\"none\" stroke=\"#7c4a2c\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M140 275C140 232 164 216 195 216S250 232 250 275C250 322 228 354 195 354S140 322 140 275Z\" fill=\"#e0a878\"/><path d=\"M141 292q-16 -20 -4 -46q3 12 13 14q-5 14 -1 30ZM249 292q16 -20 4 -46q-3 12 -13 14q5 14 1 30Z\" fill=\"#f4f1ea\"/><path d=\"M172 222q16 -8 30 -2\" fill=\"none\" stroke=\"#f3cda5\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M170 240q25 -6 50 0M176 251q19 -5 38 0\" fill=\"none\" stroke=\"#7c4a2c\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M153 270q14 -16 33 -3q-17 -2 -33 3ZM237 270q-14 -16 -33 -3q17 -2 33 3Z\" fill=\"#f4f1ea\" stroke=\"#f4f1ea\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M163 284q8 -7 16 0M211 284q8 -7 16 0\" fill=\"none\" stroke=\"#2a180e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"171\" cy=\"285\" r=\"16\" fill=\"none\" stroke=\"#3a2a1a\" stroke-width=\"2.5\"/><circle cx=\"219\" cy=\"285\" r=\"16\" fill=\"none\" stroke=\"#3a2a1a\" stroke-width=\"2.5\"/><path d=\"M187 283q8 -5 16 0M155 283l-15 4M235 283l15 4\" fill=\"none\" stroke=\"#3a2a1a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M153 290l-8 3M154 296l-6 6M237 290l8 3M236 296l6 6M158 310q6 12 16 18M232 310q-6 12 -16 18\" fill=\"none\" stroke=\"#7c4a2c\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M192 286q-3 18 -10 24q6 8 13 4q7 4 13 -4q-7 -6 -10 -24\" fill=\"#e0a878\" stroke=\"#7c4a2c\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M181 330q14 11 28 0Z\" fill=\"#8a3d30\"/><path d=\"M195 317q-16 -5 -29 7q-8 10 -24 30q27 -6 34 -20q10 -8 19 -7q9 -1 19 7q7 14 34 20q-16 -20 -24 -30q-13 -12 -29 -7Z\" fill=\"#f4f1ea\" stroke=\"#cfc8b8\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M185 342q10 4 20 0q-2 20 -10 32q-8 -12 -10 -32Z\" fill=\"#f4f1ea\"/><path d=\"M222 362q24 -4 34 14l8 80l-32 5l-4 -72Z\" fill=\"#f0ead8\"/><path d=\"M227 430l34 -4M229 442l34 -4\" fill=\"none\" stroke=\"#b23a2e\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 420H238L252 480H138Z\" fill=\"#2f5d4a\"/><path d=\"M152 420L162 366M238 420L228 366\" fill=\"none\" stroke=\"#2f5d4a\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"172\" y=\"438\" width=\"46\" height=\"26\" rx=\"4\" fill=\"#24493a\" /><path d=\"M128 390Q92 424 100 452Q104 468 128 452\" fill=\"none\" stroke=\"#e0a878\" stroke-width=\"26\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M262 390Q300 430 266 454\" fill=\"none\" stroke=\"#e0a878\" stroke-width=\"26\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M104 418q26 -34 48 0\" fill=\"none\" stroke=\"#8d9298\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M96 418H158L152 474H102Z\" fill=\"#c9ced3\" stroke=\"#6d737a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M155 434q26 -2 34 -20l10 6q-10 34 -44 34\" fill=\"#c9ced3\" stroke=\"#6d737a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M108 428v36\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"127\" cy=\"416\" r=\"13\" fill=\"#e0a878\" /><path d=\"M118 416q9 6 18 0\" fill=\"none\" stroke=\"#7c4a2c\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M194 418Q214 428 222 470\" fill=\"none\" stroke=\"#5a2e12\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"0\" y=\"480\" width=\"390\" height=\"18\" rx=\"0\" fill=\"#c08a4e\" /><rect x=\"0\" y=\"498\" width=\"390\" height=\"102\" rx=\"0\" fill=\"#8a5a30\" /><path d=\"M0 498V600\" fill=\"none\" stroke=\"#5c3a1e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M65 498V600\" fill=\"none\" stroke=\"#5c3a1e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M130 498V600\" fill=\"none\" stroke=\"#5c3a1e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M195 498V600\" fill=\"none\" stroke=\"#5c3a1e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M260 498V600\" fill=\"none\" stroke=\"#5c3a1e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M325 498V600\" fill=\"none\" stroke=\"#5c3a1e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M390 498V600\" fill=\"none\" stroke=\"#5c3a1e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M205 462h38q-2 24 -19 24t-19 -24Z\" fill=\"#f7efe0\"/><path d=\"M243 466q14 2 -3 14\" fill=\"none\" stroke=\"#f7efe0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"208\" y=\"468\" width=\"32\" height=\"4\" rx=\"0\" fill=\"#2f6b4f\" /><path d=\"M216 452q-10 -14 0 -26M232 454q10 -16 0 -30\" fill=\"none\" stroke=\"#fff8ea\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"268\" cy=\"474\" r=\"11\" fill=\"#e0a878\" /><g id=\"A\"><rect x=\"40\" y=\"444\" width=\"40\" height=\"36\" rx=\"4\" fill=\"#b23a2e\" /><rect x=\"36\" y=\"438\" width=\"48\" height=\"8\" rx=\"3\" fill=\"#e8c27a\" /><rect x=\"48\" y=\"454\" width=\"24\" height=\"16\" rx=\"2\" fill=\"#f3e3c0\" /></g><g id=\"B\"><rect x=\"312\" y=\"452\" width=\"48\" height=\"28\" rx=\"4\" fill=\"#d9b37c\" /><path d=\"M320 452v-12M334 452v-16M348 452v-10\" fill=\"none\" stroke=\"#f7efe0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><text x=\"195\" y=\"98\" font-size=\"17\" text-anchor=\"middle\" fill=\"#fff0c8\" font-family=\"Rye,serif\">The Legend of the</text><text x=\"195\" y=\"130\" font-size=\"28\" text-anchor=\"middle\" fill=\"#fff0c8\" font-family=\"Rye,serif\">Dragon</text><text x=\"195\" y=\"161\" font-size=\"28\" text-anchor=\"middle\" fill=\"#fff0c8\" font-family=\"Rye,serif\">Coffeeshop</text></svg>";
+const R={'Kopi O Kosong':['Kopi','Hot water'],'Teh O Kosong':['Teh','Hot water'],'Kopi O':['Kopi','Sugar','Hot water'],'Kopi':['Kopi','Condensed milk','Hot water'],'Kopi C Kosong':['Kopi','Evaporated milk','Hot water'],'Kopi C':['Kopi','Sugar','Evaporated milk','Hot water']};
+const L=[{t:30,o:['Kopi O Kosong','Teh O Kosong'],n:['Kopi O Kosong','Teh O Kosong']},{t:45,o:['Kopi O','Kopi','Kopi C Kosong'],n:['Kopi O','Kopi','Kopi C Kosong']},{t:60,o:['Kopi O Kosong','Kopi O','Kopi','Kopi C Kosong','Kopi C'],n:['Kopi C']}];
+const fresh=()=>({open:1,best:[0,0,0],meter:0});
+let save=fresh(),short=false,knock='',G;
+try{save=Object.assign(fresh(),JSON.parse(localStorage.getItem('dragon')))}catch(e){}
+const keep=()=>{try{localStorage.setItem('dragon',JSON.stringify(save))}catch(e){}};
+const $=q=>document.querySelector(q),app=$('#app');
+const pts=n=>[0,0,10,20,40][R[n].length];
+function btn(label,fn,off){const b=document.createElement('button');b.textContent=label;b.disabled=!!off;b.onclick=fn;app.append(b);return b}
+function screen(html){clearInterval(G&&G.id);G=null;app.innerHTML=html;scrollTo(0,0)}
+function home(){screen(STALL);
+ L.forEach((l,i)=>btn(`Level ${i+1} · ${l.t} s · `+(i<save.open?`Best ${save.best[i]}`:'🔒'),()=>play(i),i>=save.open));
+ btn('Recipe Book',book);
+ for(const k of 'AB'){const e=$('#'+k);e.onclick=()=>{e.classList.remove('pop');e.getBoundingClientRect();e.classList.add('pop');knock=(knock+k).slice(-8);if(knock=='BABBAABA'){knock='';back()}}}}
+function book(){screen('<h2>Recipe Book</h2>'+L.map((l,i)=>`<div class="card">Level ${i+1}<br>`+(i<save.open?l.n.map(n=>`<p><b>${n}</b> (${pts(n)})<br>${R[n].join(' + ')}</p>`).join(''):'🔒')+'</div>').join(''));btn('Back',home)}
+function play(i){const l=L[i],T=short?10:l.t;
+ screen(`<h2>Level ${i+1}</h2><div>⏱ <span id="time">${T}</span> s · Score <span id="score">0</span></div><div class="card"><h2 id="order"></h2><span id="val"></span></div><div id="cup" style="min-height:48px"></div><div id="msg" style="min-height:22px" aria-live="polite"></div><div class="g"></div>`);
+ G={i,score:0,cup:new Set(),end:Date.now()+T*1000,k:i==2?[T*(.1+Math.random()*.3),T*(.5+Math.random()*.3)]:[],T};
+ for(const n of ['Kopi','Teh','Sugar','Condensed milk','Evaporated milk','Hot water'].filter(n=>l.o.some(o=>R[o].includes(n)))){const b=btn(n,()=>{G.cup.has(n)?G.cup.delete(n):G.cup.add(n);draw()});b.dataset.n=n;$('.g').append(b)}
+ btn('Serve ☕',serve).style.background='#2f5d4a';
+ if(i==2)btn('Smash 💥',smash);
+ btn('Quit',home);next();
+ G.id=setInterval(()=>{const left=Math.ceil((G.end-Date.now())/1000);if(left<=0)over();else $('#time').textContent=left},100)}
+function next(){const o=L[G.i].o;let n;
+ if(G.k.length&&(Date.now()-G.end)/1000+G.T>=G.k[0]){G.k.shift();n='Kopi Kosong'}
+ else do n=o[Math.random()*o.length|0];while(n==G.order&&Math.random()<.7);
+ G.order=n;G.cup.clear();$('#order').textContent=n;$('#val').textContent=(R[n]?pts(n):20)+' points';draw()}
+function draw(){$('#cup').textContent='In the cup: '+([...G.cup].join(', ')||'nothing');document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',G.cup.has(b.dataset.n)))}
+function add(v,msg){G.score+=v;$('#score').textContent=G.score;$('#msg').textContent=msg}
+function serve(){if(Date.now()>=G.end||!G.cup.size)return;const r=R[G.order],ok=r&&r.length==G.cup.size&&r.every(x=>G.cup.has(x));
+ ok?add(pts(G.order),'+'+pts(G.order)):add(0,'Aiya! Wrong drink.');next()}
+function smash(){if(Date.now()>=G.end)return;if(G.order=='Kopi Kosong'){save.meter++;keep();add(0,'Smash!')}else add(-3,'Smash! -3');next()}
+function over(){const {i,score}=G;save.best[i]=Math.max(save.best[i],score);save.open=Math.max(save.open,Math.min(i+2,3));keep();
+ screen(`<h2>Time's up!</h2><div class="card"><h2>${score}</h2>Best: ${save.best[i]}</div>`);btn('Play again',()=>play(i));btn('Back to the stall',home)}
+function back(){screen(`<h2>The Backroom</h2><div class="card">🐈 Shh. Staff only. Put your feet up.<br>Secret meter: ${save.meter}</div>`);
+ btn('Unlock all levels',()=>{save.open=3;keep();back()});
+ btn('Set secret meter: +1',()=>{save.meter++;keep();back()});
+ btn('Set secret meter: 0',()=>{save.meter=0;keep();back()});
+ btn('Short 10 s timer: '+(short?'ON':'OFF'),()=>{short=!short;back()});
+ let sure;const b=btn('Reset progress',()=>{if(sure){save=fresh();keep();back()}else{sure=1;b.textContent='Tap again to reset'}});
+ btn('Back to the stall',home)}
+home();
+</script><style>
+#ov{position:fixed;inset:0;z-index:9;background:#120a05f2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;font-size:22px;white-space:pre-line}
+#ov svg{width:min(90vw,340px);max-height:55vh}.shake{animation:s .12s 5}@keyframes s{50%{transform:translateX(12px)}}
+.flash{animation:f 1.2s forwards}@keyframes f{40%{background:#fff}}.lid{transform-origin:40px 70px;animation:l 1s .4s forwards}@keyframes l{to{transform:rotate(-70deg)}}
+.cup{width:110px;height:80px;margin:auto;border:5px solid #fff6e0;border-top:0;border-radius:0 0 40px 40px;overflow:hidden;display:flex;flex-direction:column-reverse}
+[data-n] svg{display:block;margin:4px auto 0;width:44px;height:36px}
+</style>
+<script>
+for(const [n,r] of Object.entries(R))if(n.startsWith('Kopi'))R[n.replace('Kopi','Teh')]=r.map(x=>x=='Kopi'?'Teh':x);
+let DRAGON='<path d="M95 480Q80 370 150 340L150 300H240V340Q310 370 295 480Z" fill="#2f7a4f"/><path d="M165 480Q155 390 195 370Q235 390 225 480Z" fill="#d9b45a"/><path d="M150 250L112 190L175 225ZM240 250L278 190L215 225Z" fill="#e8c27a"/><ellipse cx="195" cy="275" rx="70" ry="60" fill="#2f7a4f"/><ellipse cx="195" cy="318" rx="52" ry="32" fill="#3f9463"/><path d="M145 250l38 16M245 250l-38 16" stroke="#10301f" stroke-width="9"/><circle cx="168" cy="272" r="9" fill="#ffd23a"/><circle cx="222" cy="272" r="9" fill="#ffd23a"/><path d="M168 328Q195 345 222 328" stroke="#10301f" stroke-width="5" fill="none"/>';
+const FIRE='<path d="M180 334Q120 390 90 470Q140 440 150 470Q165 430 195 478Q225 430 240 470Q250 440 300 470Q270 390 210 334Z" fill="#f26a1b"/><path d="M188 338Q160 400 165 440Q185 410 195 450Q205 410 225 440Q230 400 202 338Z" fill="#ffd23a"/>';
+const A0=STALL.indexOf('<path d="M108 470'),A1=STALL.indexOf('<rect x="0" y="480"');
+const MAN=STALL.slice(A0,A1),fig=x=>`<svg viewBox="80 180 230 300">${x}</svg>`;
+const oScreen=screen;screen=h=>{if(h===STALL){if(save.dragon)h=STALL.slice(0,A0)+DRAGON+STALL.slice(A1).replace('</svg>','<g opacity=".9" pointer-events="none">'+[2,346].map(x=>`<text x="${x}" y="238" font-size="34">🔥</text><text x="${x+10}" y="40" font-size="30">💨</text>`).join('')+'</g></svg>');}if(save.moons&&h.startsWith('<svg'))h=h.replace('</svg>',`<text x="330" y="60" font-size="18" fill="#fff" text-anchor="middle">🌙×${save.moons}</text></svg>`);oScreen(h);if(save.dragon&&$('#A'))app.querySelector('svg').style.filter='sepia(.5) brightness(.75)'};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function ov(){const d=document.createElement('div');d.id='ov';document.body.append(d);return d}
+function tap(d,label){return new Promise(r=>{const b=document.createElement('button');b.textContent=label;b.onclick=r;d.append(b)})}
+async function transform(full){const d=ov();
+ if(full){for(const w of ['How many times must I tell you…','THERE.','IS.','NO.','SUCH.','THING.','AS.','KOPI KOSONG!!!!']){d.innerHTML=fig(MAN)+`<div>${w}</div>`;d.className='shake';await wait(w.length>8?1500:600);d.className=''}
+  d.innerHTML=fig(MAN+FIRE);await wait(1500);d.className='flash';await wait(600)}
+ d.innerHTML=fig(DRAGON+FIRE);await wait(900);await tap(d,full?'Face the dragon':'Into the fire');d.remove()}
+const oPlay=play;play=i=>{if(i<3)return oPlay(i);L[3]={t:90,o:Object.keys(R)};oPlay(3);L.length=3;$('h2').textContent='Secret level';btn('Smash 💥',smash)};
+next=()=>{G.o=G.o||L[G.i].o;G.m=G.m||0;G.n=G.n||{ok:0,bad:0,skip:0};let n;
+ if(G.omen)n='Kopi Kosong';else if(G.k.length&&(Date.now()-G.end)/1000+G.T>=G.k[0]){G.k.shift();n='Kopi Kosong'}else do n=G.o[Math.random()*G.o.length|0];while(n==G.order&&Math.random()<.7);
+ G.order=n;G.cup.clear();$('#order').textContent=n;$('#val').textContent=(R[n]?pts(n):20)+' points';draw()};
+const C={Kopi:'#4a2410',Teh:'#b5652b','Condensed milk':'#f3dfa8','Evaporated milk':'#f8f2e4',Sugar:'#fff','Hot water':'#9cc9dd'};
+const I={Kopi:'<path d="M12 10h18l3 26H9zM30 18l12-8 2 3-13 14M14 10q7-9 14 0"/>',Teh:'<path d="M8 8h24v6H8zM11 14q0 26 9 24t9-24M32 10h12"/>','Condensed milk':'<path d="M10 14h24v24H10zM28 14L40 2"/>','Evaporated milk':'<path d="M12 8h20v30H12zM16 13h2M27 13h2"/>',Sugar:'<path d="M13 4h18v6H13zM9 10h26v28H9zM16 24h5v5h-5zM25 29h5v5h-5z"/>','Hot water':'<path d="M10 8h24v30H10zM34 30h9v5M18 8V3h8v5M16 18q4 4 0 9"/>'};
+draw=()=>{document.querySelectorAll('[data-n]').forEach(b=>{const n=b.dataset.n;if(!b.firstElementChild)b.innerHTML=`<svg viewBox="0 0 48 40" fill="${C[n]}" stroke="#e8c27a" stroke-width="2">${I[n]}</svg>${n}`;b.setAttribute('aria-pressed',G.cup.has(n))});
+ $('#cup').innerHTML='<div class="cup" role="img" aria-label="Cup: '+([...G.cup].join(', ')||'empty')+'">'+[...G.cup].map(n=>`<i style="height:${100/Math.max(4,G.cup.size)}%;flex:none;background:${C[n]}"></i>`).join('')+'</div>'};
+const tick=()=>{const l=Math.ceil((G.end-Date.now())/1000);if(l<=0)over();else $('#time').textContent=l};
+function calm(){G.omen=0;G.end=Date.now()+G.left;$('#time').parentNode.firstChild.textContent='⏱ ';G.id=setInterval(tick,100)}
+serve=()=>{if(Date.now()>=G.end||!G.cup.size)return;const r=R[G.order],ok=r&&r.length==G.cup.size&&r.every(x=>G.cup.has(x));G.n[ok?'ok':'bad']++;
+ if(G.omen)calm();ok?add(pts(G.order),'+'+pts(G.order)):add(0,'Aiya! Wrong drink.');next()};
+smash=async()=>{if(Date.now()>=G.end)return;
+ if(G.order!='Kopi Kosong'){G.n.skip++;add(-3,'Smash! -3');return next()}
+ G.m++;add(0,'Smash!');
+ if(G.omen){if(!--G.omen){const full=!save.dragon;save.meter=Math.max(7,save.meter);save.dragon=true;keep();screen('');await transform(full);return play(3)}}
+ else if(G.i==2&&(save.dragon||save.meter+G.m>=7)){G.omen=3;clearInterval(G.id);G.left=G.end-Date.now();G.end=Infinity;$('#time').textContent='';$('#time').parentNode.firstChild.textContent=''}
+ next()};
+const oOver=over;over=async()=>{const {i,score,n,m}=G;
+ if(i<3){if(i==2){save.meter+=m;keep()}return oOver()}
+ save.beaten=true;save.sbest=Math.max(save.sbest||0,score);keep();screen('');const d=ov();
+ d.innerHTML=fig(DRAGON)+'<div style="font-size:18px">Three hundred years I have guarded this counter.\nKingdoms fell. Kopi prices rose.\nStill, nobody listened.\nBut you... you did not run.\nSweep up the ashes, apprentice.\n<b>We open at six.</b></div>';
+ await wait(1500);await tap(d,'Continue');d.remove();screen(`<h2>Summary</h2><div class="card"><h2>${score}</h2>Correct: ${n.ok} · Wrong: ${n.bad} · Skipped: ${n.skip}<br>Best: ${save.sbest}</div>`);btn('Back to the stall',home)};
+async function moon(){const d=ov();d.innerHTML='<svg viewBox="0 0 200 160"><rect x="40" y="70" width="120" height="70" rx="6" fill="#8a5a30"/><g class="lid"><rect x="36" y="50" width="128" height="22" rx="6" fill="#a8713f"/></g><rect x="92" y="78" width="16" height="20" fill="#e8c27a"/></svg>';
+ await wait(1600);d.className='flash';await wait(1000);d.className='';d.innerHTML='<div class="card" style="font-size:32px">般若波罗蜜!!!</div>';await wait(1600);d.style.transition='opacity 1s';d.style.opacity=0;setTimeout(()=>d.remove(),1000)}
+const oHome=home;home=()=>{oHome();if(save.dragon)btn(save.beaten?'Moon Box':'Moon Box · Face the dragon first',()=>{screen('<h2>Moon Box</h2><div class="card">Open the Moon Box? Time will turn back. The old man returns and the secret meter resets. Your Prestige count goes up by 1.</div>');
+ btn('Turn back time',()=>{save.dragon=save.beaten=false;save.meter=0;save.moons=(save.moons||0)+1;keep();moon();home()});btn('Not yet',home)},!save.beaten)};
+const oBack=back;back=()=>{oBack();btn('Preview dragon cut scene',()=>transform(true));btn('Preview Moon Box scene',moon)};
+home();
+</script>
+<style>
+button:active{transform:scale(.93);filter:brightness(1.5)}
+.g.dev{gap:8px}.dev button{min-height:44px;margin:0;width:100%;font-size:13px;background:#6e3a22;box-shadow:inset 0 -5px #0004}
+#order{min-height:32px}.word{font:400 30px Rye,serif;min-height:120px;display:flex;align-items:center}.word span{animation:q .08s infinite alternate}@keyframes q{from{transform:translate(-3px,1px) rotate(-2deg)}to{transform:translate(3px,-1px) rotate(2deg)}}
+.beam{animation:b .09s infinite alternate;transform-origin:120px 190px;opacity:0}.open .beam{opacity:1}@keyframes b{to{transform:scaleX(1.09) translateX(2px);filter:brightness(1.25)}}
+.lid2{transition:transform .8s;transform-origin:45px 190px}.open .lid2{transform:rotate(-105deg) scale(.8)}
+.bubble{position:relative;background:#8a1f16;border:6px solid #1c0b05;border-radius:50%;padding:24px 28px;color:#fff;font-size:32px;box-shadow:0 0 0 4px #fff}.bubble:after{content:"";position:absolute;bottom:-28px;left:42%;border:14px solid transparent;border-top:18px solid #1c0b05}
+</style>
+<script>
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b)b.animate([{transform:'scale(.9)',boxShadow:'0 0 18px #ffd23a'},{transform:'scale(1.05)'},{transform:'scale(1)'}],250)});
+/* dragon */
+const P=(d,f,s='#10301f',w=2)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,both=x=>x+`<g transform="matrix(-1 0 0 1 390 0)">${x}</g>`;
+let sc='';for(let y=0;y<6;y++)for(let x=0;x<7;x++)sc+=P(`M${141+x*16+(y%2)*8} ${366+y*18}q7 12 14 0`,'none','#8fd0a0',1.5);
+DRAGON=both(P('M140 370Q60 250 35 215Q40 300 55 330Q75 305 88 350Q105 330 110 385Q130 370 140 400Z','#8a2f22')+P('M140 370L35 215M140 375L55 330M140 385L88 350','none','#e8c27a'))
++P('M110 480Q90 390 150 340V300H240V340Q300 390 280 480Z','#2f7a4f')+sc+P('M165 480Q150 390 195 360Q240 390 225 480Z','#d9b45a')+[390,408,426,444,462].map(y=>P(`M166 ${y}q29 12 58 0`,'none','#8a6420')).join('')
++both(P('M150 235Q110 215 105 160Q125 195 150 190Q145 175 155 165Q158 200 178 222Z','#e8c27a')+P('M132 262L92 250L125 285L90 300L135 310L112 340L155 325Z','#c2452d')+P('M160 312Q90 300 70 345Q62 362 78 368','none','#e8c27a',4)+P('M128 450q-24 5 -26 28l12-8 4 12 8-12 10 10 4-22Z','#3f9463'))
++P('M135 255Q140 210 195 208Q250 210 255 255Q262 295 232 305L235 335Q195 362 155 335L158 305Q128 295 135 255Z','#3f9463')+[[180,214],[195,205],[210,214]].map(([x,y])=>P(`M${x-8} ${y+8}L${x} ${y-18}L${x+8} ${y+8}Z`,'#c2452d')).join('')
++both(P('M145 250Q165 240 188 270L150 268Z','#1d5236')+P('M152 270Q168 258 185 276Q168 286 152 270Z','#ffd23a')+P('M170 266v15','none','#000',4)+'<circle cx="183" cy="307" r="5" fill="#10301f"/>')
++P('M158 322Q195 310 232 322Q225 352 195 355Q165 352 158 322Z','#4a1208')+P('M162 322l7 14 7-13 7 10 6-11 6 11 6-11 7 10 7-13 7 13 7-14M172 348l7-12 7 13 9-12 9 12 7-13 7 12','#fff','#888',1);
+const big=x=>`<svg viewBox="30 140 330 345">${x}</svg>`;
+/* old man, upset */
+const ANGRY=MAN.replace(/M181 330q14 11 28 0Z/,'M178 342q17 -22 34 0Z').replace(/M195 317q-16 -5[^"]*/,'M195 317Q165 312 150 345Q170 325 195 328Q220 325 240 345Q225 312 195 317Z')+P('M152 258L188 276M238 258L202 276','none','#3a1a0a',7);
+let red=k=>ANGRY+`<ellipse cx="195" cy="285" rx="55" ry="68" fill="#e8200a" opacity="${k}" style="mix-blend-mode:multiply"/>`;
+transform=async full=>{const d=ov();
+ if(full){const W=['How many times must I tell you…','THERE.','IS.','NO.','SUCH.','THING.','AS.','KOPI KOSONG!!!!'];
+  for(let k=0;k<8;k++){d.innerHTML=fig(red(k/9))+`<div class="word" style="font-size:${k?28+k*4:22}px"><span>${W[k]}</span></div>`;d.firstChild.animate([{transform:'scale(1)'},{transform:`scale(${1+k/40})`}],300);await wait(k?k==7?1700:700:1600)}
+  d.innerHTML=fig(red(.8)+FIRE);await wait(1200);
+  d.innerHTML='<div style="position:relative;width:340px;height:360px"></div>';const h=d.firstChild,put=x=>{h.insertAdjacentHTML('beforeend',x);const e=h.lastChild;e.style.cssText='position:absolute;inset:0;width:100%;height:100%';return e};
+  const a=put(fig(red(.8))),b=put(big(DRAGON)),z=put(big(P('M90 140L150 260L120 265L180 400M310 150L235 250L265 260L215 380','none','#fff',8)));
+  a.animate([{},{transform:'scale(1.4,.7) skewX(20deg)'},{transform:'scale(.6,1.5) skewX(-20deg)'},{transform:'scale(1.6)',opacity:0,filter:'brightness(5)'}],{duration:2000,fill:'forwards'});
+  b.animate([{opacity:0,transform:'scale(.3)'},{opacity:0},{opacity:.6,transform:'scale(1.2,.8)'},{opacity:1,transform:'scale(1)'}],{duration:2400,fill:'forwards'});
+  z.animate([0,1,0,0,1,0,1,0].map(o=>({opacity:o})),{duration:2400,fill:'forwards'});d.className='flash';await wait(2500);d.className=''}
+ d.innerHTML=big(DRAGON+FIRE);await wait(700);await tap(d,full?'Face the dragon':'Into the fire');d.remove()};
+/* ending */
+async function ending(){const d=ov();d.innerHTML=big(DRAGON)+'<p style="min-height:90px"></p><small>Tap to continue</small>';const p=d.querySelector('p');await wait(600);
+ for(const s of ['Three hundred years I have guarded this counter.','Kingdoms fell. Kopi prices rose.','Still, nobody listened.','There is no Kopi Kosong.','But you… you did not run.','Sweep up the ashes, apprentice.','We open at six.']){let n=0;const t=setInterval(()=>{p.textContent=s.slice(0,++n);if(n>=s.length)clearInterval(t)},40);
+  await new Promise(r=>d.onclick=()=>{if(n<s.length){n=s.length;p.textContent=s;clearInterval(t)}else r()})}
+ d.onclick=null;d.animate([{},{background:'#000'}],{duration:900,fill:'forwards'});[...d.children].forEach(c=>c.animate([{},{opacity:0}],{duration:900,fill:'forwards'}));await wait(1300);return d}
+function summary(score,n,best,label){screen(`<h2>${label}</h2><div class="card"><h2>${score}</h2>Correct: ${n.ok} · Wrong: ${n.bad} · Skipped: ${n.skip}<br>Best: ${best}</div>`);btn('Back to the stall',home)}
+const oOv=over;over=async()=>{if(G.i<3)return oOv();const {score,n}=G;save.beaten=true;save.sbest=Math.max(save.sbest||0,score);keep();screen('');const d=await ending();summary(score,n,save.sbest,'Summary');d.remove()};
+/* moon box */
+moon=async()=>{const d=ov(),G1='#e8c27a';d.innerHTML=`<svg viewBox="0 0 240 300" style="max-height:60vh">
+<g class="beam">${[[100,'#ffd23a'],[70,'#ffe680'],[42,'#fff4b8'],[18,'#fff']].map(([w,c])=>`<path d="M${120-w/2} 200L${120-w} 0H${120+w}L${120+w/2} 200Z" fill="${c}" opacity=".75"/>`).join('')}</g>
+${P('M40 195H200V270H40Z','#8a5a30','#2a180e',4)+P('M50 205H190V260H50Z','#6e4223',G1)+P('M40 215h18v-20M200 215h-18v-20M40 250h18v20M200 250h-18v20','none',G1,5)+P('M55 270v14h18v-14M167 270v14h18v-14','#5a3a1e')+P('M126 212a22 22 0 1 0 14 38a18 18 0 1 1 -14-38Z','#ffe9a8',G1)+P('M66 232q12-14 24 0q-12 14-24 0M150 232q12-14 24 0q-12 14-24 0','none',G1)}
+<g class="lid2">${P('M36 195V175Q120 140 204 175V195Z','#a8713f','#2a180e',4)+P('M50 186Q120 160 190 186','none',G1)+P('M126 164a10 10 0 1 0 8 16a8 8 0 1 1 -8-16Z','#ffe9a8',G1)}</g></svg>`;
+ await wait(900);d.firstChild.classList.add('open');await wait(1700);d.insertAdjacentHTML('beforeend','<div class="bubble" style="position:absolute;top:12%">般若波罗蜜!!!</div>');await wait(2200);d.animate([{opacity:1},{opacity:0}],{duration:900,fill:'forwards'});await wait(900);d.remove()};
+/* order chit */
+let act,tm;const oNx=next;next=()=>{const c=$('#order').parentNode;
+ if(act){const r=c.getBoundingClientRect(),g=c.cloneNode(true);g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));g.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width-24}px;margin:0;pointer-events:none`;app.append(g);
+  g.animate([{},{transform:act=='smash'?'scale(.1) rotate(200deg)':'translateX(110%) rotate(12deg)',opacity:0}],{duration:350,fill:'forwards'}).onfinish=()=>g.remove();act=0}
+ oNx();const h=$('#order'),s=G.order;let n=0;h.textContent='';clearInterval(tm);c.animate([{transform:'translateY(-18px)',opacity:0},{}],250);tm=setInterval(()=>{h.textContent=s.slice(0,++n);if(n>=s.length)clearInterval(tm)},25)};
+const oSv=serve;serve=()=>{if(G.cup.size&&Date.now()<G.end)act='serve';oSv()};
+const oSm=smash;smash=()=>{if(Date.now()<G.end)act='smash';return oSm()};
+const oPl=play;play=i=>{act=0;oPl(i)};
+/* backroom */
+const oBk=back;back=()=>{oBk();btn('Preview ending',async()=>{const d=await ending();summary(0,{ok:0,bad:0,skip:0},save.sbest||0,'Sample summary');d.remove()});
+ const g=document.createElement('div');g.className='g dev';g.append(...app.querySelectorAll(':scope>button'));app.append(g)};
+home();
+</script>
+<style>*{-webkit-tap-highlight-color:transparent}#A,#B{cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none}
+.puff{animation:u .7s infinite}@keyframes u{to{transform:translateY(-14px);opacity:0}}</style>
+<script>
+/* 21: the skin itself reddens, from the neck up */
+let gid=0;red=k=>{const id='sk'+gid++,h=Math.min(1,k*1.25),hot=`hsl(${Math.max(2,24-k*30)},75%,${66-k*24}%)`;
+ return `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="370" x2="0" y2="205"><stop offset="${h}" stop-color="${hot}"/><stop offset="${Math.min(1,h+.18)}" stop-color="#e0a878"/></linearGradient></defs>`+ANGRY.replaceAll('fill="#e0a878"',`fill="url(#${id})"`)
+ +(k>.5?P('M157 232l9 7-3-11M166 239l11-2M222 228l8 9 3-12M230 237l10 3','none','#8a1208',3):'')
+ +(k>.6?[[118,288],[106,272],[272,288],[284,272]].map(([x,y])=>`<circle class="puff" cx="${x}" cy="${y}" r="9" fill="#fff" opacity=".8"/>`).join(''):'')};
+/* 24, 25: highscore from one run */
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const init=()=>{if(!save.run){save.run=[...save.best,save.sbest||0];save.high=sum(save.run)}};
+const record=(i,s)=>{init();if(save.beaten)return;save.run[i]=Math.max(save.run[i],s);save.high=Math.max(save.high,sum(save.run))};
+home=()=>{init();screen(STALL);
+ app.querySelector('svg').insertAdjacentHTML('beforeend',`<rect x="6" y="342" width="108" height="50" rx="5" fill="#a8713f" stroke="#2a180e" stroke-width="3"/>${[[13,349],[107,349],[13,385],[107,385]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#ddd"/>`).join('')}<g fill="#fff0c8" font-family="Rye,serif" text-anchor="middle"><text x="60" y="362" font-size="13">Highscore</text><text x="60" y="384" font-size="20">${save.high}</text></g>`);
+ L.forEach((l,i)=>btn(`Level ${i+1} · ${l.t} s`+(i<save.open?'':' · 🔒'),()=>play(i),i>=save.open));
+ btn('Recipe Book',book);
+ if(save.dragon)btn(save.beaten?'Moon Box':'Moon Box · Face the dragon first',()=>{screen('<h2>Moon Box</h2><div class="card"><b>Open the Moon Box?</b><br>Time will turn back. The old man returns and Levels 2 and 3 lock again. Your Highscore stays and you gain one Prestige moon.</div>');
+  btn('Turn back time',()=>{save.dragon=save.beaten=false;save.meter=0;save.open=1;save.run=[0,0,0,0];save.moons=(save.moons||0)+1;keep();moon();home()});btn('Not yet',home)},!save.beaten);
+ if(document.fullscreenEnabled){const f=btn('⛶ Full screen',()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p.catch(()=>f.remove())});f.style.cssText='width:auto;min-height:36px;margin:6px 16px 6px auto;font-size:13px'}
+ for(const k of 'AB'){const e=$('#'+k);e.onclick=()=>{e.classList.remove('pop');e.getBoundingClientRect();e.classList.add('pop');knock=(knock+k).slice(-8);if(knock=='BABBAABA'){knock='';back()}}}};
+summary=(score,n,best,label)=>{screen(`<h2>${label}</h2><div class="card"><h2>${score}</h2>Correct: ${n.ok} · Wrong: ${n.bad} · Skipped: ${n.skip}</div>`);btn('Back to the stall',home)};
+/* 27: last order */
+over=async()=>{const {i,score,n,m}=G;
+ if(i==3&&!G.last){clearInterval(G.id);G.last=1;G.end=Infinity;$('h2').textContent='Last order!';return}
+ if(i<3){if(i==2)save.meter+=m;record(i,score);save.open=Math.max(save.open,Math.min(i+2,3));keep();
+  screen(`<h2>Time's up!</h2><div class="card"><h2>${score}</h2>${save.beaten?'Free play':''}</div>`);btn('Play again',()=>play(i));btn('Back to the stall',home);return}
+ record(3,score);save.beaten=true;keep();screen('');const d=await ending();summary(score,n,0,'Summary');d.remove()};
+const oN2=next;next=()=>{if(!G.last)return oN2();G.end=0;app.querySelectorAll('button').forEach(b=>b.disabled=true);$('#order').textContent='';
+ const d=ov();d.animate([{opacity:0},{opacity:1}],{duration:2200,fill:'forwards'});setTimeout(()=>{d.remove();over()},2200)};
+home();
+</script>
