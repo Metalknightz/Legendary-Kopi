@@ -92,8 +92,8 @@ serve=()=>{if(Date.now()>=G.end||!G.cup.size)return;const r=R[G.order],ok=r&&r.l
 smash=async()=>{if(Date.now()>=G.end)return;
  if(G.order!='Kopi Kosong'){G.n.skip++;add(-3,'Smash! -3');return next()}
  G.m++;add(0,'Smash!');
- if(G.omen){if(!--G.omen){const full=!save.dragon;save.meter=Math.max(7,save.meter);save.dragon=true;keep();screen('');await transform(full);return play(3)}}
- else if(G.i==2&&(save.dragon||save.meter+G.m>=7)){G.omen=3;clearInterval(G.id);G.left=G.end-Date.now();G.end=Infinity;$('#time').textContent='';$('#time').parentNode.firstChild.textContent=''}
+ if(G.omen){if(!--G.omen){const full=!save.dragon;save.meter=Math.max(5,save.meter);save.dragon=true;keep();screen('');await transform(full);return play(3)}}
+ else if(G.i==2&&(save.dragon||save.meter+G.m>=5)){G.omen=3;clearInterval(G.id);G.left=G.end-Date.now();G.end=Infinity;$('#time').textContent='';$('#time').parentNode.firstChild.textContent=''}
  next()};
 const oOver=over;over=async()=>{const {i,score,n,m}=G;
  if(i<3){if(i==2){save.meter+=m;keep()}return oOver()}
@@ -230,5 +230,84 @@ async function story(){const d=ov();d.innerHTML='<svg viewBox="0 100 240 180"><r
 const oH4=home;home=()=>{oH4();btn('📜 Story',story).style.cssText='width:auto;min-height:36px;margin:6px auto 6px 16px;font-size:13px';
  if(save.dragon)return;app.querySelector('svg').insertAdjacentHTML('beforeend','<g pointer-events="none"><path d="M248 214L240 234L268 214" fill="#fff"/><rect x="220" y="180" width="166" height="36" rx="18" fill="#fff" stroke="#2a180e" stroke-width="2"/><text id="say" x="303" y="203" font-size="13" fill="#2a180e" text-anchor="middle"></text></g>');
  const t=$('#say');t.textContent=save.moons?'你又来了...':'你来了...';if(save.moons)setTimeout(()=>t.textContent='咦？我为什么说“又”呢?',1000)};
+home();
+</script>
+<script>
+/* 35: trophy room */
+const cups=()=>{save.top3=Math.max(save.top3||0,save.best[2]||0,(save.run||[])[2]||0);if(save.beaten||save.moons)save.dcup=true};
+const oO5=over;over=async()=>{const g=G;cups();if(g.i==2)save.top3=Math.max(save.top3,g.score);if(g.i==3&&g.last)save.dcup=true;keep();return oO5()};
+function cup(x,won,main,light,dark,rank){const m=won?main:'#3a2d24',l=won?light:'#52433a',k=won?dark:'#1c130e';
+ let s=P(`M${x-34} 262h68l8 24h-84Z`,'#4a2a16','#1c0b05')+P(`M${x-14} 262q8-14 8-30h12q0 16 8 30Z`,m,k)
+ +P(`M${x-30} 178q-26 2-18 26t28 20M${x+30} 178q26 2 18 26t-28 20`,'none',m,7)+P(`M${x-34} 166h68q0 60-34 68q-34-8-34-68Z`,m,k,3)
+ +P(`M${x-36} 160h72v10h-72Z`,l,k)+P(`M${x-24} 176q2 30 14 44`,'none',l,5)+P(`M${x-28} 190q28 12 56 0`,'none',k,1.5);
+ if(rank==1)s+=P(`M${x-10} 196h20v12q-10 10-20 0ZM${x+10} 198q10 2 0 8`,l,k,1.5);
+ if(rank==2)s+=P(`M${x} 188l5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1Z`,l,k,1.5);
+ if(rank==3)s+=P(`M${x-34} 172q-30-34-40-8q14-2 16 12q10-6 24 8M${x+34} 172q30-34 40-8q-14-2-16 12q-10-6-24 8`,m,k)+P(`M${x-22} 160l-6-24 16 14 12-24 12 24 16-14-6 24Z`,l,k)+P(`M${x-12} 212q-8-26 16-22q16 8-2 16q-12 2-6-8`,'none',k,4)+`<circle cx="${x}" cy="152" r="5" fill="${won?'#e8200a':k}"/>`;
+ if(!won)s+=P(`M${x-8} 200v-7a8 8 0 0 1 16 0v7`,'none','#c9a978',3)+P(`M${x-12} 200h24v18h-24Z`,'#c9a978','#1c0b05');
+ else s+=[[-40,150],[42,196],[20,140]].map(([a,b])=>P(`M${x+a} ${b-7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z`,'#fff','none')).join('');
+ return s}
+function trophy(){cups();const a=save.top3>=200,b=save.top3>=350,c=!!save.dcup;
+ let w='<rect width="390" height="420" fill="#4a2c1a"/>';for(let x=0;x<390;x+=39)w+=P(`M${x} 0V420`,'none','#2a180e')+P(`M${x+20} 20q9 70 0 140t0 200`,'none','#5c3a24',1.5);
+ w+=[70,195,320].map(x=>P(`M${x} 70L${x-60} 286H${x+60}Z`,'#ffe6a3','none').replace('<path','<path opacity=".13"')+P(`M${x} 0v52`,'none','#111',3)+P(`M${x-18} 72q4-22 18-22t18 22Z`,'#2f5d4a')+`<circle cx="${x}" cy="75" r="7" fill="#fff0b0"/>`).join('');
+ w+=P('M0 14Q98 54 195 14T390 14','none','#e8c27a');for(let x=24;x<390;x+=38)w+=P(`M${x} ${24+(x%3)*5}l8 18 8-18Z`,x%76==24?'#b23a2e':'#d9a441');
+ w+=P('M4 284H386V300H4Z','#a8713f','#1c0b05')+P('M12 280H378V286H12Z','#8a1f16','none')+P('M30 300v30l24-30M360 300v30l-24-30','#6e4223','#1c0b05');
+ w+=cup(70,a,'#b87333','#e8a96a','#6e3f16',1)+cup(195,c,'#f2bb2a','#ffe680','#8a5a00',3)+cup(320,b,'#b9c1c9','#f4f7fa','#5c646c',2);
+ w+=[[70,'Runner',a?'Earned':'200 in Level 3'],[195,'Dragon Cup',c?'Earned':'???'],[320,'Brewer',b?'Earned':'350 in Level 3']].map(([x,t,u])=>P(`M${x-56} 338h112v44h-112Z`,'#c08a4e','#1c0b05',3)+`<g text-anchor="middle" fill="#2a180e"><text x="${x}" y="357" font-family="Rye,serif" font-size="14">${t}</text><text x="${x}" y="374" font-size="11">${u}</text></g>`).join('');
+ screen(`<h2>Trophy Room</h2><svg viewBox="0 0 390 420" width="100%" role="img" aria-label="Trophy shelf with three cups">${w}</svg><div>Best Level 3 score: ${save.top3}</div>`);btn('Back to the stall',home)}
+/* 39: first visit */
+const BOX='<svg viewBox="0 100 240 180"><rect x="40" y="195" width="160" height="75" rx="6" fill="#8a5a30" stroke="#e8c27a" stroke-width="3"/><path d="M126 212a22 22 0 1 0 14 38a18 18 0 1 1-14-38Z" fill="#ffe9a8"/><g class="lid2"><path d="M36 195V175Q120 140 204 175V195Z" fill="#a8713f" stroke="#2a180e" stroke-width="4"/></g></svg>';
+story=async first=>{const intro=first===true,d=ov();d.innerHTML=BOX;
+ if(intro){d.insertAdjacentHTML('beforeend','<small>Tap to open</small>');await new Promise(r=>d.onclick=r);d.onclick=null;d.lastChild.remove()}
+ await wait(200);d.firstChild.classList.add('open');await wait(900);d.innerHTML='<div class="scroll"></div>';const c=d.firstChild;let skip=false;d.onclick=()=>skip=true;
+ for(const s of ['Long ago, a wandering immortal blessed an old coffeeshop’s kettle.','Now its keeper seeks an apprentice.','Make each order correctly, master the recipes and set your Highscore.','But even magic cannot fill every order.']){
+  const p=document.createElement('p');c.append(p);for(let k=1;k<=s.length;k++){p.textContent=s.slice(0,k);if(!skip)await wait(40)}if(!skip)await wait(800)}
+ const b=document.createElement('button');b.textContent=intro?'To the stall':'Roll up';b.onclick=()=>{if(intro){save.seen=true;keep()}d.remove()};c.append(b)};
+/* 36, 38: speech */
+const HINTS=['Some orders cannot be made...','Listen carefully, lah.','Kopi already got sweetness one...','Not every cup should be filled.'];
+const oH5=home;home=()=>{oH5();btn('🏆 Trophy Room',trophy);$('#say')?.parentNode.remove();const dr=save.dragon;
+ app.querySelector('svg').insertAdjacentHTML('beforeend',`<g pointer-events="none"><path d="M226 214L218 236L250 214" fill="${dr?'#8a1f16':'#fff'}"/><rect x="160" y="178" width="228" height="38" rx="18" fill="${dr?'#8a1f16':'#fff'}" stroke="${dr?'#ffd23a':'#2a180e'}" stroke-width="3"/><text id="say" x="274" y="${dr?194:202}" font-size="12" fill="${dr?'#fff':'#2a180e'}" text-anchor="middle"></text></g>`);
+ const t=$('#say');
+ if(dr)t.innerHTML='Do properly! Don’t make me<tspan x="274" dy="15">turn into my second form!!</tspan>';
+ else{const q=[[save.moons?'你又来了...':'你来了...',3000],...(save.moons?[['咦？我为什么说“又”呢?',3000]]:[]),...HINTS.map(h=>[h,4000])];let k=0;const go=()=>{t.textContent=q[k][0];setTimeout(()=>{if(t.isConnected){k=(k+1)%q.length;go()}},q[k][1])};go()}
+ if(!save.seen&&!$('#ov'))story(true)};
+home();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&display=swap">
+<style>
+#app{position:relative}.g.tiles{grid-template-columns:repeat(3,1fr)}.tiles button{width:100%;margin:0;min-height:60px;font-size:13px;background:#6e3a22;white-space:pre-line}
+button.fs{position:absolute;top:4px;right:4px;width:40px;min-height:36px;margin:0;font-size:18px;background:#0007}
+button.moonbtn{background:linear-gradient(#25345f,#131b38);border-color:#ffe9a8}
+#fade{position:fixed;inset:0;z-index:20;background:#000}
+.roll{width:min(90vw,350px);height:22px;flex:none;border-radius:11px;background:linear-gradient(#f0dcae,#b98f55 60%,#7c5a2e);box-shadow:0 4px 8px #0008;position:relative;z-index:1}
+.roll:before,.roll:after{content:"";position:absolute;top:-3px;width:16px;height:28px;border-radius:8px;background:radial-gradient(#b0713c,#4a2a12);left:-10px}.roll:after{left:auto;right:-10px}
+.paper{width:min(82vw,320px);box-sizing:border-box;padding:16px 22px;margin:-6px 0;max-height:66vh;overflow:auto;color:#3a2010;font:400 20px/1.35 'IM Fell English',Georgia,serif;white-space:normal;animation:r .9s;transform-origin:top;
+background:radial-gradient(circle at 82% 18%,#8a531f40 0 24px,#8a531f22 26px,transparent 30px),radial-gradient(ellipse at 15% 75%,#a9762f33,transparent 40%),repeating-linear-gradient(177deg,transparent 0 46px,#7a54201a 47px,transparent 50px),linear-gradient(90deg,#a8793c,#ead49f 12%,#f6e8c0 50%,#ead49f 88%,#a8793c);
+clip-path:polygon(0 0,100% 0,98% 12%,100% 25%,97% 41%,99% 58%,97% 74%,100% 88%,98% 100%,1% 100%,3% 86%,0 70%,2% 52%,0 36%,3% 20%,1% 9%)}
+.paper p{margin:10px 0;min-height:1.2em}.paper p:first-child:first-letter{font-size:46px;float:left;line-height:.9;margin-right:4px;color:#8a1f16}
+.seal{margin:6px 0 0 auto;width:44px;height:44px;border-radius:50%;background:#a3261a;color:#f6e8c0;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);box-shadow:inset 0 0 0 4px #7a170f}
+</style>
+<script>
+/* 44 */
+L[0].t=20;
+/* 42, 43 */
+story=async first=>{const intro=first===true,d=ov();d.innerHTML=BOX;
+ if(intro){d.insertAdjacentHTML('beforeend','<small>Tap to open</small>');await new Promise(r=>d.onclick=r);d.onclick=null;d.lastChild.remove()}
+ await wait(200);d.firstChild.classList.add('open');await wait(900);d.innerHTML='<div class="roll"></div><div class="paper"></div><div class="roll"></div>';const c=d.children[1];let skip=false;d.onclick=()=>skip=true;
+ for(const s of ['Long ago, a wandering immortal blessed an old coffeeshop’s kettle.','Now its keeper seeks an apprentice.','Make each order correctly, master the recipes and set your Highscore.','But even magic cannot fill every order.']){
+  const p=document.createElement('p');c.append(p);for(let k=1;k<=s.length;k++){p.textContent=s.slice(0,k);if(!skip)await wait(40)}if(!skip)await wait(800)}
+ c.insertAdjacentHTML('beforeend','<div class="seal">茶</div>');
+ const b=document.createElement('button');b.textContent=intro?'To the stall':'Roll up';b.style.cssText='width:200px;font-size:16px';b.onclick=()=>{if(intro){save.seen=true;keep()}d.remove()};d.append(b)};
+/* 40 */
+const oH6=home;home=()=>{oH6();const all=[...app.querySelectorAll(':scope>button')],find=t=>all.find(b=>b.textContent.includes(t));
+ const g=document.createElement('div');g.className='g tiles';
+ for(const [k,l] of [['Recipe','📖\nRecipes'],['Story','📜\nStory'],['Trophy','🏆\nTrophies']]){const b=find(k);b.textContent=l;b.style.cssText='';g.append(b)}
+ app.append(g);const m=find('Moon Box');if(m){m.className='moonbtn';app.append(m)}
+ const f=find('Full screen');if(f){f.textContent='⛶';f.style.cssText='';f.className='fs';f.setAttribute('aria-label','Full screen')}};
+/* 41: dim out, switch, brighten */
+async function fade(fn){if($('#fade'))return;const f=document.createElement('div');f.id='fade';document.body.append(f);
+ await f.animate([{opacity:0},{opacity:1}],{duration:250,fill:'forwards'}).finished;fn();await f.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'}).finished;f.remove()}
+document.addEventListener('click',e=>{const b=e.target.closest('#app button');
+ if(!b||!b.onclick||!/Level \d|Recipes|Trophies|Back|Play again|Quit|Not yet|Moon Box/.test(b.textContent)||/Preview|Unlock/.test(b.textContent))return;
+ e.stopPropagation();fade(()=>b.onclick())},true);
 home();
 </script>
